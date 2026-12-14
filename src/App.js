@@ -28,8 +28,11 @@ function App() {
     }
 
     try {
+      const safeQuery = query.trim().toLowerCase().replace(/"/g, '\\"');
+      const formula = `LOWER({batchnumber}) = "${safeQuery}"`;
+
       const response = await axios.get(
-        `https://api.airtable.com/v0/${BASE_ID}/${TABLE_NAME}?filterByFormula=SEARCH("${query.toLowerCase()}", LOWER({batchnumber}))`,
+        `https://api.airtable.com/v0/${BASE_ID}/${TABLE_NAME}?filterByFormula=${encodeURIComponent(formula)}`,
         {
           headers: { Authorization: `Bearer ${API_KEY}` },
         }
